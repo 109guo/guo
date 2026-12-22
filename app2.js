@@ -125,6 +125,9 @@ function renderOptions(question) {
         ];
     }
 
+    // 题库里有部分选项文字为空的脏数据，直接跳过，避免出现只有字母的空选项
+    options = options.filter(o => (o.text && String(o.text).trim()) || o.image);
+
     options.forEach(option => {
         const div = document.createElement('div');
         div.className = 'option-item box';

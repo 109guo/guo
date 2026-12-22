@@ -1,27 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+
 <head>
-	<meta charset="UTF-8">
-	<title>YI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学历的重要性 · 琴 我们话说</title>
+<link rel="icon" type="image/x-icon" href="./GUO.ico">
+<link rel="stylesheet" href="./css/guo.css">
 </head>
- <p style="text-indent:2em">
-学历的重要性
-“吃不了读书的苦，就要吃生活的苦。”
 
-这句话很多人都听过，其实到了职场上，工作中才会发现是真理，因为那些学历很低的人，又创业成功，成为富翁，那是幸存者偏差，就跟有人买彩票中 500 万一样。
+<body>
+<header class="top">
+    <div class="top-in">
+        <div class="brand"><b>琴</b><span>我们话说</span></div>
+        <nav class="nav">
+            <a href="./index.html">首页</a>
+            <a href="./7.html">目录</a>
+            <a href="./3.html">懿说</a>
+            <a href="./4.html">怡讲话</a>
+            <a href="./8.html">书 8 篇</a>
+            <a href="./9.html">本地书</a>
+        </nav>
+    </div>
+</header>
 
-而事实上，学历低的人创业成功的背后，是大多数人吃不了的苦。
+<main class="main">
+    <article class="card">
+        <h1 class="title">学历的重要性</h1>
+        <p class="meta"><span class="pill">随笔</span><span>吃不了读书的苦，就要吃生活的苦</span></p>
+<h2 class="sec">学历的重要性</h2>
+<div class="prose">
+<p>“吃不了读书的苦，就要吃生活的苦。”</p>
+<p>这句话很多人都听过，其实到了职场上，工作中才会发现是真理，因为那些学历很低的人，又创业成功，成为富翁，那是幸存者偏差，就跟有人买彩票中 500 万一样。</p>
+<p>而事实上，学历低的人创业成功的背后，是大多数人吃不了的苦。</p>
+<p>企业要找学历高的人，这个很明显是为了降低试错成本。这个在之前一个综艺节目中看过。</p>
+<p>企业 HR 说他们只要 985 的学生，因为好学校的人能力更强，有更丰富的岗位实践实习经验。这点毋庸置疑，他们醒悟得更快，更早准备。</p>
+<p>所以如果学校很明显不行了，那么越早开始实习，积累经验越好</p>
+</div>
+    </article>
+</main>
 
-企业要找学历高的人，这个很明显是为了降低试错成本。这个在之前一个综艺节目中看过。
+<footer class="foot">
+    <span>琴 · 我们话说 —— 记录着 微笑着</span>
+    <span><a href="./index.html">回首页</a> · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a></span>
+</footer>
 
-企业 HR 说他们只要 985 的学生，因为好学校的人能力更强，有更丰富的岗位实践实习经验。这点毋庸置疑，他们醒悟得更快，更早准备。
+<script>
+    (function () {
+        var here = decodeURIComponent(location.pathname.split('/').pop() || '') || 'index.html';
+        document.querySelectorAll('.nav a').forEach(function (a) {
+            var t = decodeURIComponent(a.getAttribute('href').replace('./', ''));
+            if (t.toLowerCase() === here.toLowerCase()) a.setAttribute('aria-current', 'page');
+        });
+    })();
+</script>
+</body>
 
-所以如果学校很明显不行了，那么越早开始实习，积累经验越好
-
-
-         
-
-                </p>
-
-</head>
 </html>

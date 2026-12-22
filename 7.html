@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>目录 · 琴 我们话说</title>
+<link rel="icon" type="image/x-icon" href="./GUO.ico">
+<link rel="stylesheet" href="./css/guo.css">
+</head>
+
+<body>
+<header class="top">
+    <div class="top-in">
+        <div class="brand"><b>琴</b><span>我们话说</span></div>
+        <nav class="nav">
+            <a href="./index.html">首页</a>
+            <a href="./7.html">目录</a>
+            <a href="./3.html">懿说</a>
+            <a href="./4.html">怡讲话</a>
+            <a href="./8.html">书 8 篇</a>
+            <a href="./9.html">本地书</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main">
+    <article class="card">
+        <h1 class="title">目录</h1>
+        <p class="meta"><span>共 17 个页面</span><span>·</span><span>按主题分组</span></p>
+        <h2 class="sec">前言</h2>
+        <div class="rows">
+            <a class="row" href="./1.html"><span class="no">01</span><b>关于作者</b><i>几个人，几个声音</i></a>
+            <a class="row" href="./2.html"><span class="no">02</span><b>内容简介</b><i>这个站写了些什么</i></a>
+        </div>
+
+        <h2 class="sec">正文</h2>
+        <div class="rows">
+            <a class="row" href="./3.html"><span class="no">01</span><b>懿说</b><i>写作背景 · 创作意图 · 适合人群</i></a>
+            <a class="row" href="./5.html"><span class="no">02</span><b>HE 说</b><i>写作背景</i></a>
+            <a class="row" href="./4.html"><span class="no">03</span><b>怡讲话</b><i>成为怎样的人，就收获怎样的人生</i></a>
+            <a class="row" href="./6.html"><span class="no">04</span><b>琴讲话</b><i>适合人群</i></a>
+        </div>
+
+        <h2 class="sec">书与人</h2>
+        <div class="rows">
+            <a class="row" href="./8.html"><span class="no">01</span><b>书 8 篇</b><i>随笔与教育长文的入口</i></a>
+            <a class="row" href="./9.html"><span class="no">02</span><b>本地书</b><i>选一个 txt 直接读</i></a>
+            <a class="row" href="./music/i.html"><span class="no">03</span><b>音乐感</b><i>播放器</i></a>
+        </div>
+
+        <h2 class="sec">随笔 · 教育</h2>
+        <div class="rows">
+            <a class="row" href="./历.html"><span class="no">01</span><b>学历的重要性</b><i>吃不了读书的苦，就要吃生活的苦</i></a>
+            <a class="row" href="./我.html"><span class="no">02</span><b>实干</b><i>梦虽遥，追则能达；愿虽艰，持则可圆</i></a>
+            <a class="row" href="./学.html"><span class="no">03</span><b>学历与能力</b><i>学历是显性的，能力是隐性的</i></a>
+            <a class="row" href="./琴.html"><span class="no">04</span><b>变与不变</b><i>变的是风险挑战，不变的是赤诚忠心</i></a>
+            <a class="row" href="./敢.html"><span class="no">05</span><b>善思与勤做</b><i>三省吾身，细照笃行</i></a>
+            <a class="row" href="./们.html"><span class="no">06</span><b>授人以渔 · 学法指导</b><i>教会学生学，再引导他们自己学</i></a>
+            <a class="row" href="./经验.html"><span class="no">07</span><b>精学 · 善思 · 勤做</b><i>不自满、不懈怠、不停滞</i></a>
+            <a class="row" href="./乐.html"><span class="no">08</span><b>乐学的四重境界</b><i>知之者不如好之者，好之者不如乐之者</i></a>
+        </div>
+    </article>
+</main>
+
+<footer class="foot">
+    <span>琴 · 我们话说 —— 记录着 微笑着</span>
+    <span><a href="./index.html">回首页</a> · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a></span>
+</footer>
+
+<script>
+    (function () {
+        var here = decodeURIComponent(location.pathname.split('/').pop() || '') || 'index.html';
+        document.querySelectorAll('.nav a').forEach(function (a) {
+            var t = decodeURIComponent(a.getAttribute('href').replace('./', ''));
+            if (t.toLowerCase() === here.toLowerCase()) a.setAttribute('aria-current', 'page');
+        });
+    })();
+</script>
+</body>
+
+</html>

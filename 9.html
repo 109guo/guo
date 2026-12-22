@@ -1,23 +1,125 @@
 <!DOCTYPE html>
-<html>
-<body>
+<html lang="zh-CN">
 
-<input type="file" id="fileinput" onchange="loadFile(event)">
- <meta charset="UTF-8">
-<pre id="本地book"></pre>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地书 · 琴 我们话说</title>
+<link rel="icon" type="image/x-icon" href="./GUO.ico">
+<link rel="stylesheet" href="./css/guo.css">
+</head>
+
+<body>
+<header class="top">
+    <div class="top-in">
+        <div class="brand"><b>琴</b><span>我们话说</span></div>
+        <nav class="nav">
+            <a href="./index.html">首页</a>
+            <a href="./7.html">目录</a>
+            <a href="./3.html">懿说</a>
+            <a href="./4.html">怡讲话</a>
+            <a href="./8.html">书 8 篇</a>
+            <a href="./9.html">本地书</a>
+        </nav>
+    </div>
+</header>
+
+<main class="main">
+    <article class="card">
+        <h1 class="title">本地书</h1>
+        <p class="meta"><span class="pill">txt</span><span>文件只在本地读取，不会上传</span></p>
+
+        <div class="reader">
+            <div class="reader-bar">
+                <input type="file" id="fileInput" accept=".txt,.md,text/plain" hidden>
+                <button class="btn" id="openBtn" type="button">选一个 txt</button>
+                <select class="sel" id="encSel" title="遇到乱码就换编码">
+                    <option value="utf-8">编码：UTF-8</option>
+                    <option value="gbk">编码：GBK / GB18030</option>
+                    <option value="big5">编码：Big5</option>
+                </select>
+                <button class="btn ghost" id="smaller" type="button">字小 A-</button>
+                <button class="btn ghost" id="bigger" type="button">字大 A+</button>
+                <button class="btn ghost" id="clearBtn" type="button">清空</button>
+            </div>
+
+            <div class="drop" id="drop">把 txt 文件直接拖到这个页面里，或者点上面的“选一个 txt”</div>
+            <div class="read-box" id="book"></div>
+        </div>
+    </article>
+</main>
+
+<footer class="foot">
+    <span>琴 · 我们话说 —— 记录着 微笑着</span>
+    <span><a href="./index.html">回首页</a> · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a></span>
+</footer>
 
 <script>
-function loadFile(event) {
-  var input = event.target;
-  var reader = new FileReader();
-  reader.onload = function(){
-    var text = reader.result;
-    var output = document.getElementById('filecontent');
-    output.innerText = text;
-  };
-  reader.readAsText(input.files[0]);
-}
+    (function () {
+        var here = decodeURIComponent(location.pathname.split('/').pop() || '') || 'index.html';
+        document.querySelectorAll('.nav a').forEach(function (a) {
+            var t = decodeURIComponent(a.getAttribute('href').replace('./', ''));
+            if (t.toLowerCase() === here.toLowerCase()) a.setAttribute('aria-current', 'page');
+        });
+    })();
 </script>
+<script>
+    (function () {
+        var input = document.getElementById('fileInput');
+        var openBtn = document.getElementById('openBtn');
+        var encSel = document.getElementById('encSel');
+        var box = document.getElementById('book');
+        var drop = document.getElementById('drop');
+        var smaller = document.getElementById('smaller');
+        var bigger = document.getElementById('bigger');
+        var clearBtn = document.getElementById('clearBtn');
+        var size = 16;
+        var lastBuffer = null;
 
+        function show(buffer) {
+            lastBuffer = buffer;
+            var enc = encSel.value;
+            var text;
+            try {
+                text = new TextDecoder(enc).decode(buffer);
+            } catch (e) {
+                text = new TextDecoder('utf-8').decode(buffer);
+            }
+            box.textContent = text.replace(/\r\n/g, '\n').trim();
+            drop.textContent = '已载入 ' + Math.round(buffer.byteLength / 1024) + ' KB' + (enc === 'utf-8' ? '' : '（' + enc.toUpperCase() + '）');
+        }
+
+        function readFile(file) {
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () { show(reader.result); };
+            reader.readAsArrayBuffer(file);
+        }
+
+        openBtn.addEventListener('click', function () { input.click(); });
+        input.addEventListener('change', function (e) { readFile(e.target.files[0]); });
+        encSel.addEventListener('change', function () { if (lastBuffer) show(lastBuffer); });
+
+        ['dragenter', 'dragover'].forEach(function (t) {
+            document.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('hot'); });
+        });
+        ['dragleave', 'drop'].forEach(function (t) {
+            document.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('hot'); });
+        });
+        document.addEventListener('drop', function (e) {
+            var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+            readFile(f);
+        });
+
+        smaller.addEventListener('click', function () { size = Math.max(12, size - 2); box.style.fontSize = size + 'px'; });
+        bigger.addEventListener('click', function () { size = Math.min(30, size + 2); box.style.fontSize = size + 'px'; });
+        clearBtn.addEventListener('click', function () {
+            lastBuffer = null;
+            box.textContent = '';
+            drop.textContent = '把 txt 文件直接拖到这个页面里，或者点上面的“选一个 txt”';
+        });
+    })();
+</script>
 </body>
+
 </html>

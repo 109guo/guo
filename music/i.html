@@ -1,32 +1,148 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>音乐感</title>
-  <link rel="stylesheet" type="text/css" href="./css/APlayer.css">
-  <link rel="stylesheet" type="text/css" href="./css/main.css">
-  <link rel="icon" type="image/x-icon" href="./img/icon.webp">
-  <link rel="apple-touch-icon" href="./img/icon-r.webp">
-  <meta name="apple-mobile-web-app-title" content="H">
-  <link rel="bookmark" href="./img/icon.webp">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./img/icon-r.webp">
-  <meta name="description" content="YI">
-  <meta name="theme-color" content="#de0ced">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>音乐感 · 琴 我们话说</title>
+<link rel="icon" type="image/x-icon" href="../GUO.ico">
+<link rel="stylesheet" href="../css/guo.css">
+<style>
+    .player {
+        margin-top: 16px;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .03);
+    }
+
+    .player audio {
+        width: 100%;
+        display: block;
+        margin-bottom: 14px;
+    }
+
+    .track {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 11px 14px;
+        margin-bottom: 6px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: rgba(255, 255, 255, .03);
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background .16s, border-color .16s;
+    }
+
+    .track:hover {
+        background: rgba(78, 205, 196, .1);
+        border-color: rgba(78, 205, 196, .45);
+    }
+
+    .track[aria-current="true"] {
+        border-color: rgba(78, 205, 196, .6);
+        background: rgba(78, 205, 196, .14);
+    }
+
+    .track .no {
+        flex: 0 0 auto;
+        width: 26px;
+        color: var(--accent);
+        font-size: .78rem;
+        letter-spacing: .5px;
+    }
+
+    .track b {
+        font-weight: 600;
+        font-size: .98rem;
+    }
+
+    .track .tip {
+        margin-left: auto;
+        color: var(--dim);
+        font-size: .76rem;
+    }
+
+    .now {
+        color: var(--dim);
+        font-size: .82rem;
+        margin-bottom: 10px;
+    }
+</style>
 </head>
-<body>
-<div id="heoMusic-page">
+<body id="top">
+<div class="top">
+    <div class="top-in">
+        <div class="brand"><b>琴</b><span>我们话说</span></div>
+        <nav class="nav">
+            <a href="../index.html">首页</a>
+            <a href="../7.html">目录</a>
+            <a href="../3.html">懿说</a>
+            <a href="../4.html">怡讲话</a>
+            <a href="../8.html">书 8 篇</a>
+            <a href="../9.html">本地书</a>
+        </nav>
+    </div>
 </div>
 
+<main class="main">
+    <article class="card">
+        <h1 class="title">音乐感</h1>
+        <p class="meta"><span class="pill">2 首</span>读的时候放点声音，只有真在站里的歌才列出来</p>
+
+        <div class="player">
+            <div class="now" id="now">未播放</div>
+            <audio id="audio" controls preload="metadata"></audio>
+            <div id="list"></div>
+        </div>
+    </article>
+
+    <footer class="foot">
+        琴 · 我们话说 —— 记录着 微笑着
+        <a href="../index.html">回首页</a> ·
+        <a href="#top">回到顶部 ↑</a>
+    </footer>
+</main>
 
 <script>
-var remoteMusic = "./xinyihe.json";
+    var TRACKS = [
+        { name: '听我说谢谢你', artist: 'H', src: './music/听我说谢谢你.mp3' },
+        { name: '你笑起来真好看', artist: 'i', src: './music/你笑起来真好看.mp3' }
+    ];
+
+    var audio = document.getElementById('audio');
+    var list = document.getElementById('list');
+    var now = document.getElementById('now');
+    var current = -1;
+
+    TRACKS.forEach(function (t, i) {
+        var b = document.createElement('button');
+        b.className = 'track';
+        b.type = 'button';
+        b.innerHTML = '<span class="no">' + String(i + 1).padStart(2, '0') + '</span><b>' + t.name + '</b><span class="tip">' + t.artist + '</span>';
+        b.addEventListener('click', function () { play(i); });
+        list.appendChild(b);
+    });
+
+    function play(i) {
+        current = i;
+        var t = TRACKS[i];
+        audio.src = t.src;
+        audio.play().catch(function () { });
+        now.textContent = '正在播放：' + t.name + ' · ' + t.artist;
+        Array.prototype.forEach.call(list.children, function (el, k) {
+            el.setAttribute('aria-current', k === i ? 'true' : 'false');
+        });
+    }
+
+    audio.addEventListener('ended', function () {
+        if (current + 1 < TRACKS.length) play(current + 1);
+        else now.textContent = '放完了';
+    });
 </script>
-
-
-  <!--  <script src="./he.js"> -->  </script><!--歌单  -->  
-<script src="./js/APlayer.min.js"></script>
-<script async data-pjax src="./js/main.js"></script><!--歌单  -->  
 </body>
 </html>

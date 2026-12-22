@@ -1,19 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
+
 <head>
-	<meta charset="UTF-8">
-	<title>YI</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学历与能力 · 琴 我们话说</title>
+<link rel="icon" type="image/x-icon" href="./GUO.ico">
+<link rel="stylesheet" href="./css/guo.css">
 </head>
- <p style="text-indent:2em">
-学历更重要”的社会。
 
-　　归根结底，学历是显性的，能力是隐性的。有些能力需要在工作中通过时间来自我发现和历练；有些能力则是天生的，根本没有办法弥补。但是，通过主观努力、刻苦学习来提高学历则是可以实现的。必要时，学历甚至可以掩盖某些能力的欠缺。钱钟书先生曾在《围城》一书中打过的比方或许有些夸张，“文凭，仿佛有亚当、夏娃下身那片树叶的功用，可以遮羞包丑；小小一方纸能把一个人的空疏、寡陋、愚笨都掩盖起来。自己没有文凭，好像精神上赤条条的，没有包裹
+<body>
+<header class="top">
+    <div class="top-in">
+        <div class="brand"><b>琴</b><span>我们话说</span></div>
+        <nav class="nav">
+            <a href="./index.html">首页</a>
+            <a href="./7.html">目录</a>
+            <a href="./3.html">懿说</a>
+            <a href="./4.html">怡讲话</a>
+            <a href="./8.html">书 8 篇</a>
+            <a href="./9.html">本地书</a>
+        </nav>
+    </div>
+</header>
 
+<main class="main">
+    <article class="card">
+        <h1 class="title">学历与能力</h1>
+        <p class="meta"><span class="pill">随笔</span><span>学历是显性的，能力是隐性的</span></p>
+<div class="prose">
+<p>学历更重要”的社会。</p>
+<p>归根结底，学历是显性的，能力是隐性的。有些能力需要在工作中通过时间来自我发现和历练；有些能力则是天生的，根本没有办法弥补。但是，通过主观努力、刻苦学习来提高学历则是可以实现的。必要时，学历甚至可以掩盖某些能力的欠缺。钱钟书先生曾在《围城》一书中打过的比方或许有些夸张，“文凭，仿佛有亚当、夏娃下身那片树叶的功用，可以遮羞包丑；小小一方纸能把一个人的空疏、寡陋、愚笨都掩盖起来。自己没有文凭，好像精神上赤条条的，没有包裹</p>
+</div>
+    </article>
+</main>
 
+<footer class="foot">
+    <span>琴 · 我们话说 —— 记录着 微笑着</span>
+    <span><a href="./index.html">回首页</a> · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">回到顶部 ↑</a></span>
+</footer>
 
-         
+<script>
+    (function () {
+        var here = decodeURIComponent(location.pathname.split('/').pop() || '') || 'index.html';
+        document.querySelectorAll('.nav a').forEach(function (a) {
+            var t = decodeURIComponent(a.getAttribute('href').replace('./', ''));
+            if (t.toLowerCase() === here.toLowerCase()) a.setAttribute('aria-current', 'page');
+        });
+    })();
+</script>
+</body>
 
-                </p>
-
-</head>
 </html>
